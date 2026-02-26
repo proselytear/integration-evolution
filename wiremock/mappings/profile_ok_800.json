@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/profile/api/users/([0-9]+)",
+    "queryParameters": {
+      "delayMs": {
+        "equalTo": "800"
+      },
+      "fail": {
+        "equalTo": "false"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 800,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "body": "{\"userId\": {{request.pathSegments.[3]}}, \"fullName\": \"Alice Profile\", \"status\": \"OK\"}"
+  }
+}
